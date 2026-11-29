@@ -1,0 +1,49 @@
+# === Bat buoc theo Muc 4.1 (DoAn_CuoiKy.pdf) ===
+data/
+ket_qua/
+.venv/
+__pycache__/
+
+# === Moi truong ao & Python ===
+venv/
+env/
+ENV/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# === Bi mat & bien moi truong ===
+.env
+.env.*
+
+# === Jupyter & tai lieu noi bo ===
+.ipynb_checkpoints/
+notes/
+references/
+*.zip
+*.log
+
+# === He dieu hanh (macOS, Windows, Linux) ===
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+
+# === Trinh soan thao (VS Code, PyCharm, Vim) ===
+.vscode/
+.idea/
+*.swp
+*.swo
