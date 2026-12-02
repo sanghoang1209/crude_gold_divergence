@@ -1,0 +1,72 @@
+du_an:
+  nhom: "XX"
+  thanh_vien:
+    - "24280102"
+    - "24280094"
+    - "24280015"
+    - "24280002"
+  cau_hoi: >-
+    Su bien dong giua gia vang voi nhom gia dau tho va nhien lieu My va EU da
+    thay doi va phan ky nhu the nao qua cac chu ky kinh te va su kien lon giai
+    doan 2000-2026, dong thoi phan anh va tac dong nhu the nao den nen kinh te
+    My va EU?
+  seed: 20261
+
+duong_dan:
+  # Duong dan phuc vu lam_sach.py (cac phan nap / phan_tich / ve bo sung sau)
+  hop_nhat_tho: "data/interim/hop_nhat_tho.csv"
+  thong_ke_lam_sach: "data/interim/thong_ke_lam_sach.json"
+  du_lieu_sach: "data/processed/dau_vang_sach.csv"
+
+cot_bat_buoc:
+  # Phan nap.py bo sung sau
+  eia: []
+  vang: []
+  # Cot bat buoc cua bang hop nhat dau vao cho lam_sach.py
+  hop_nhat:
+    - "period"
+    - "duoarea"
+    - "area-name"
+    - "product"
+    - "product-name"
+    - "series"
+    - "value"
+    - "units"
+    - "date_greg"
+    - "gold_open"
+    - "gold_high"
+    - "gold_low"
+    - "gold_close"
+
+lam_sach:
+  gia_tri_thieu_chuoi:
+    - ""
+    - "NA"
+    - "N/A"
+    - "None"
+    - "null"
+  khoa_trung:
+    - "period"
+    - "series"
+  cot_khong_duoc_toan_thieu:
+    - "period"
+    - "series"
+    - "value"
+    - "units"
+    - "gold_close"
+  cot_gia_vang:
+    - "gold_open"
+    - "gold_high"
+    - "gold_low"
+    - "gold_close"
+  cot_loai_bo:
+    - "period_vang"
+  don_vi_gallon: "$/GAL"
+  don_vi_thung: "$/BBL"
+  he_so_gal_sang_bbl: 42.0
+
+# Phan phan_tich.py bo sung sau
+phan_tich: {}
+
+# Phan ve.py bo sung sau
+bieu_do: {}
