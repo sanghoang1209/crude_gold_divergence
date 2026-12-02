@@ -16,13 +16,48 @@ Không commit trực tiếp các thay đổi lớn lên nhánh `main`. Mỗi th�
 | `test/` | Bổ sung ca kiểm thử `pytest` | `test/kiem-thu-lam-sach` |
 | `docs/` | Cập nhật tài liệu, từ điển dữ liệu, README | `docs/cap-nhat-tu-dien-du-lieu` |
 
+**Cách tạo nhánh mới và chuyển qua lại giữa các nhánh:**
+
+```bash
+# 1. Cập nhật nhánh main mới nhất trước khi tách nhánh
+git switch main
+git pull origin main
+
+# 2. Tạo nhánh mới và chuyển ngay sang nhánh đó
+git switch -c feat/lam-sach
+# (Hoặc lệnh cũ tương đương: git checkout -b feat/lam-sach)
+
+# 3. Xem danh sách tất cả nhánh (nhánh hiện tại có dấu *)
+git branch -a
+
+# 4. Chuyển qua lại giữa các nhánh đã có
+git switch main
+git switch feat/lam-sach
+# (Hoặc lệnh cũ tương đương: git checkout main / git checkout feat/lam-sach)
+
+# 5. Đẩy nhánh mới lên GitHub lần đầu (các lần sau chỉ cần git push)
+git push -u origin feat/lam-sach
+```
+
+> **Lưu ý khi chuyển nhánh:** Nên `git commit` (hoặc `git stash`) mọi thay đổi đang làm dở trước khi chuyển nhánh để tránh mất hoặc mang nhầm thay đổi sang nhánh khác.
+
 - Trước khi gộp (Pull Request / Merge) vào `main`: kéo `main` mới nhất về nhánh của mình và chạy `pytest -q` qua hết `100%`.
 
 #### 2. Chỉ tiêu & quy tắc thông điệp commit (Mục 5.8)
-- **Chỉ tiêu:** Tối thiểu **`10 commit / thành viên`**, rải đều trong 4 tuần (không dồn toàn bộ vào 1 lần commit cuối).
+- **Chỉ tiêu:** Tối thiểu **`5 commit / thành viên`**, rải đều trong 4 tuần (không dồn toàn bộ vào 1 lần commit cuối).
 - **Nguyên tắc 1 commit logic:** Mỗi commit gom **1 thay đổi logic trọn vẹn** để dễ rà soát và khớp với bảng `PHAN_CONG.md` *(một công việc có thể được chia thành nhiều commit cho các task nhỏ trong đó, nhưng mỗi commit phải có ý nghĩa hợp lý — kiểu như viết hoàn chỉnh 1 hàm/1 bước xử lý trong bài code)*.
-- **Thông điệp commit (ngắn gọn ≤ 72 ký tự, mô tả rõ việc đã làm):**
-  - **Đạt:** `Them lop BoNapEia va kiem thu ca bien thieu cot`, `Sua quy doi don vi GAL sang BBL trong BoLamSach`, `Bo sung kiem thu bat bien cho thong_ke_lam_sach`.
+- **Cấu trúc thông điệp commit (ngắn gọn ≤ 72 ký tự, mô tả rõ việc đã làm):** `<tien-to>(<pham-vi>): <mo ta viec da lam>` *(phần `(<pham-vi>)` có thể bỏ nếu áp dụng chung cho cả dự án)*.
+
+| Tiền tố commit | Mục đích | Ví dụ |
+| :--- | :--- | :--- |
+| `feat` | Thêm tính năng, lớp hoặc hàm mới | `feat(lam-sach): cai dat BoLamSach va thong_ke_lam_sach` |
+| `fix` | Sửa lỗi logic, dữ liệu hoặc ca biên | `fix(lam-sach): sua quy doi don vi GAL sang BBL` |
+| `test` | Thêm hoặc cập nhật ca kiểm thử `pytest` | `test(lam-sach): bo sung kiem thu bat bien cho thong_ke_lam_sach` |
+| `docs` | Cập nhật tài liệu, README, từ điển dữ liệu, notebook | `docs(readme): cap nhat cau truc thu muc va quy tac nhanh` |
+| `refactor` | Tái cấu trúc mã nguồn không đổi hành vi | `refactor(cau-hinh): tach ham kiem tra tham so so` |
+| `chore` | Việc cấu hình chung, `.gitignore`, khởi tạo khung tệp | `chore: khoi tao khung tep va cau hinh gitignore` |
+
+  - **Đạt:** `feat(nap): them lop BoNapEia va kiem tra thieu cot`, `fix(lam-sach): sua quy doi don vi GAL sang BBL`, `test(lam-sach): bo sung kiem thu bat bien cho thong_ke_lam_sach`.
   - **Cấm:** `update`, `fix`, `test`, `commit lan 3`, `sua loi`, `done`.
 
 > [!IMPORTANT]
@@ -33,10 +68,6 @@ Không commit trực tiếp các thay đổi lớn lên nhánh `main`. Mỗi th�
 
 ### Huong dan tao moi truong ao va cai dat thu vien
 
-| Thành phần | Phiên bản / Thông tin |
-| :--- | :--- |
-| **Python** | `3.12.5` (môi trường ảo `.venv`) |
-| **Hệ điều hành đã chạy thử** | macOS *(sẽ cập nhật thêm Windows khi thành viên kiểm thử chéo)* |
 
 **Bước 1 — Tạo môi trường ảo `.venv` tại thư mục gốc dự án:**
 ```bash
@@ -102,22 +133,43 @@ deactivate
 
 ```text
 .
-├── README.md                  # Tài liệu mô tả dự án (đúng 8 mục cấp hai)
-├── PHAN_CONG.md               # Bảng phân công và số commit từng thành viên
-├── requirements.txt           # Thư viện phụ thuộc (ghim phiên bản chính xác)
-├── cau_hinh.yaml              # Đường dẫn, ngưỡng, danh sách cột và seed
-├── chay.py                    # Điểm vào duy nhất của chương trình
-├── .gitignore                 # Loại trừ data/, ket_qua/, .venv/, __pycache__/...
+├── README.md                              # Tài liệu mô tả dự án (đúng 8 mục cấp hai)
+├── PHAN_CONG.md                           # Bảng phân công và số commit từng thành viên
+├── requirements.txt                       # Thư viện phụ thuộc (ghim phiên bản chính xác)
+├── cau_hinh.yaml                          # Đường dẫn, ngưỡng, danh sách cột và seed
+├── chay.py                                # Điểm vào duy nhất của chương trình
+├── .gitignore                             # Loại trừ data/, ket_qua/, .venv/, __pycache__/...
 ├── data/
-│   ├── raw/                   # Dữ liệu gốc từ API, CHỈ ĐỌC
-│   ├── external/              # Bảng tra cứu ngoài
-│   ├── interim/               # Dữ liệu trung gian sinh từ mã
-│   └── processed/             # Dữ liệu sạch đã hợp nhất
-├── src/dau_vang/              # Gói mã nguồn tổ chức bằng lớp OOP
-├── tests/                     # Bộ kiểm thử pytest & du_lieu_mau/ (< 100 KB)
-├── notebooks/                 # Notebook khảo sát ban đầu
-├── ket_qua/                   # Biểu đồ (.png), bảng (.csv), tom_tat.json, nhat_ky.log
-└── tai_lieu/                  # BAO_CAO.pdf, SLIDE.pdf, tu_dien_du_lieu.md
+│   ├── raw/                               # Dữ liệu gốc từ API, CHỈ ĐỌC, không bao giờ sửa
+│   ├── external/                          # Bảng tra cứu lấy từ nguồn ngoài
+│   ├── interim/                           # Dữ liệu trung gian sinh ra từ mã
+│   └── processed/                         # Dữ liệu sạch dùng cho khâu phân tích
+├── src/
+│   └── dau_vang/
+│       ├── __init__.py                    # Xuất sáu hàm công khai theo Mục 5.2
+│       ├── cau_hinh.py                    # Đọc cau_hinh.yaml, kiểm tra giá trị
+│       ├── lop_co_so.py                   # Lớp trừu tượng và các lớp ngoại lệ dùng chung
+│       ├── nap.py                         # Lớp và hàm nạp dữ liệu
+│       ├── lam_sach.py                    # Lớp và hàm làm sạch dữ liệu
+│       ├── phan_tich.py                   # Lớp và hàm tổng hợp, trả lời câu hỏi
+│       └── bieu_do.py                     # Lớp và hàm vẽ biểu đồ
+├── tests/
+│   ├── du_lieu_mau/                       # Tệp nhỏ dùng cho kiểm thử, dưới 100 KB
+│   ├── test_nap.py
+│   ├── test_lam_sach.py
+│   ├── test_phan_tich.py
+│   └── test_bieu_do.py
+├── notebooks/
+│   └── 1.0-khao-sat-ban-dau.ipynb         # Notebook khảo sát ban đầu
+├── ket_qua/
+│   ├── hinh/                              # Biểu đồ xuất ra, định dạng png
+│   ├── bang/                              # Bảng kết quả, định dạng csv
+│   ├── tom_tat.json                       # Các số liệu chính theo khuôn Mục 5.4
+│   └── nhat_ky.log                        # Nhật ký lần chạy gần nhất
+└── tai_lieu/
+    ├── BAO_CAO.pdf                        # Báo cáo cuối kỳ
+    ├── SLIDE.pdf                          # Tệp trình chiếu bảo vệ
+    └── tu_dien_du_lieu.md                 # Ý nghĩa, đơn vị, miền giá trị từng cột
 ```
 
 ---

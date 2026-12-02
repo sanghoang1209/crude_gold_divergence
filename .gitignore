@@ -27,7 +27,6 @@ htmlcov/
 # === Jupyter & tai lieu noi bo ===
 .ipynb_checkpoints/
 notes/
-references/
 *.zip
 *.log
 
