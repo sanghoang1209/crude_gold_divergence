@@ -178,6 +178,9 @@ deactivate
 | `LoiDuAn`, `LoiCauHinh`, `LoiNguonDuLieu`, `LoiThieuCot`, `LoiDuLieuRong` | `src/dau_vang/lop_co_so.py` | Dinh nghia he ngoai le rieng ke thua tu `Exception` cho toan bo du an. |
 | `BoTheoDoiNap` | `src/dau_vang/lop_co_so.py` | Theo doi so lan nap va so dong gan nhat, duoc chua ben trong bo nap du lieu. |
 | `BoNapDuLieu` | `src/dau_vang/lop_co_so.py` | Lop truu tuong nen dinh nghia giao dien `nap` va kiem tra bang du lieu dau vao. |
+| `BoNapEia` | `src/dau_vang/nap.py` | Nap va kiem tra du lieu tho nguon EIA dang chuoi, giu lai 8 cot chuan. |
+| `BoNapVang` | `src/dau_vang/nap.py` | Nap va kiem tra du lieu tho nguon Gia Vang dang chuoi, doi ten cot chuan. |
+| `BoHopNhatDuLieu` | `src/dau_vang/nap.py` | Hop nhat hai nguon EIA va Gia Vang theo khoa ngay thanh bang 14 cot chuoi tho. |
 ---
 
 ## Quyet dinh lam sach du lieu
