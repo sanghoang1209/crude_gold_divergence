@@ -175,11 +175,9 @@ deactivate
 ---
 
 ## Danh sach lop
-
-| Tên lớp | Tệp chứa | Trách nhiệm |
-| :--- | :--- | :--- |
-| *(Sẽ cập nhật khớp 100% mã thật sau khi hoàn thiện gói `src/dau_vang/`)* | | |
-
+| `LoiDuAn`, `LoiCauHinh`, `LoiNguonDuLieu`, `LoiThieuCot`, `LoiDuLieuRong` | `src/dau_vang/lop_co_so.py` | Dinh nghia he ngoai le rieng ke thua tu `Exception` cho toan bo du an. |
+| `BoTheoDoiNap` | `src/dau_vang/lop_co_so.py` | Theo doi so lan nap va so dong gan nhat, duoc chua ben trong bo nap du lieu. |
+| `BoNapDuLieu` | `src/dau_vang/lop_co_so.py` | Lop truu tuong nen dinh nghia giao dien `nap` va kiem tra bang du lieu dau vao. |
 ---
 
 ## Quyet dinh lam sach du lieu
