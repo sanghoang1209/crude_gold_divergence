@@ -178,7 +178,8 @@ deactivate
 
 | Tên lớp | Tệp chứa | Trách nhiệm |
 | :--- | :--- | :--- |
-| *(Sẽ cập nhật khớp 100% mã thật sau khi hoàn thiện gói `src/dau_vang/`)* | | |
+| `CauHinh` | `src/dau_vang/cau_hinh.py` | Đọc tệp YAML bằng `safe_load`; kiểm tra các nhóm và khóa đường dẫn bắt buộc, từ chối đường dẫn tuyệt đối hoặc có `..`; phân giải đường dẫn tương đối từ gốc dự án qua `lay_duong_dan(nhom, khoa)`. |
+| `LoiCauHinh` | `src/dau_vang/lop_co_so.py` | Ngoại lệ cấu hình dùng chung cho lỗi đọc YAML, cấu trúc cấu hình hoặc đường dẫn không hợp lệ. |
 
 ---
 
