@@ -1,0 +1,7 @@
+period,duoarea,area-name,product,product-name,process,process-name,series,series-description,value,units
+2008-09-15,ZEU,NA,EPCBRENT,UK Brent Crude Oil,PF4,Spot Price FOB,RBRTE,Europe Brent Spot Price FOB (Dollars per Barrel),92.50,$/BBL
+2008-09-15,ZEU,NA,EPCBRENT,UK Brent Crude Oil,PF4,Spot Price FOB,RBRTE,Europe Brent Spot Price FOB (Dollars per Barrel),92.50,$/BBL
+2008-09-15,YCU,NA,EPCWTI,WTI Crude Oil,PF4,Spot Price FOB,RWTC,Cushing OK WTI Spot Price FOB (Dollars per Barrel),95.71,$/BBL
+2008-09-15,RGC,U.S. Gulf Coast,EPMRU,Conventional Gasoline,PF4,Spot Price FOB,EER_EPMRU_PF4_RGC_DPG,U.S. Gulf Coast Conventional Gasoline Regular Spot Price FOB,2.50,$/GAL
+2020-04-17,RGC,U.S. Gulf Coast,EPJK,Kerosene-Type Jet Fuel,PF4,Spot Price FOB,EER_EPJK_PF4_RGC_DPG,U.S. Gulf Coast Kerosene-Type Jet Fuel Spot Price FOB,1.00,$/GAL
+2020-04-20,ZEU,NA,EPCBRENT,UK Brent Crude Oil,PF4,Spot Price FOB,RBRTE,Europe Brent Spot Price FOB (Dollars per Barrel),20.00,$/BBL

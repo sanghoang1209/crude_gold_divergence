@@ -1,0 +1,84 @@
+duong_dan:
+  du_lieu:
+    thu_muc_goc: data
+    tho: data/raw
+    ngoai: data/external
+    trung_gian: data/interim
+    da_xu_ly: data/processed
+  tep:
+    eia_tho: data/raw/eia_petroleum_spot_raw.csv
+    vang_tho: data/raw/hf_gold_daily_raw.csv
+    hop_nhat_tho: data/interim/hop_nhat_tho.csv
+    du_lieu_sach: data/processed/dau_vang_sach.csv
+    tom_tat: ket_qua/tom_tat.json
+    nhat_ky: ket_qua/nhat_ky.log
+  ket_qua:
+    thu_muc_goc: ket_qua
+    bang: ket_qua/bang
+    hinh: ket_qua/hinh
+
+cau_truc_du_lieu:
+  cot_khoa_hop_nhat:
+    - period
+    - date_greg
+  cot_khoa_eia:
+    - period
+    - series
+  cot_ngay_vang: date_greg
+  gia_tri_thieu:
+    bieu_dien: NA
+    thay_the: null
+
+nap:
+  gia_tri_thieu_chuoi:
+    - ""
+    - "NA"
+    - "N/A"
+    - "None"
+    - "null"
+  eia:
+    cot_bat_buoc:
+      - period
+      - duoarea
+      - area-name
+      - product
+      - product-name
+      - series
+      - value
+      - units
+    cot_khong_toan_thieu:
+      - period
+      - series
+      - value
+  vang:
+    cot_bat_buoc:
+      - date_greg
+      - period
+      - open
+      - high
+      - low
+      - close
+    cot_khong_toan_thieu:
+      - date_greg
+      - close
+    doi_ten_cot:
+      period: period_vang
+      open: gold_open
+      high: gold_high
+      low: gold_low
+      close: gold_close
+  cot_dau_ra:
+    - period
+    - duoarea
+    - area-name
+    - product
+    - product-name
+    - series
+    - value
+    - units
+    - date_greg
+    - period_vang
+    - gold_open
+    - gold_high
+    - gold_low
+    - gold_close
